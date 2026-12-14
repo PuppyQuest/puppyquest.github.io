@@ -43,7 +43,7 @@ jobs:
           shopt -s nullglob
           declare -A pick when
           for z in *.zip; do
-            key="$(basename "$z" .zip | tr '[:upper:]' '[:lower:]' | grep -oE '^(home|lab(-[a-z0-9]+)?|pq[0-9]+)' || true)"
+            key="$(basename "$z" .zip | tr '[:upper:]' '[:lower:]' | grep -oE '^(home|cards|lab(-[a-z0-9]+)?|pq[0-9]+)' || true)"
             if [ -z "$key" ]; then echo "::warning::Skipping $z (not home, lab or pqN)"; continue; fi
             t="$(git log -1 --format=%ct -- "$z")"
             if [ -z "${when[$key]:-}" ] || [ "$t" -ge "${when[$key]}" ]; then pick[$key]="$z"; when[$key]="$t"; fi
